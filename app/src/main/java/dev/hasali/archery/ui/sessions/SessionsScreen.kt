@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -196,7 +197,22 @@ private fun SessionListItem(
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         ListItem(
-            headlineContent = { Text(session.roundDetails.displayName) },
+            headlineContent = {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (session.isCompetition) {
+                        Icon(
+                            Icons.Filled.EmojiEvents,
+                            contentDescription = "Competition",
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    Text(session.roundDetails.displayName)
+                }
+            },
             supportingContent = {
                 val localDateTime =
                     session.startTime.toLocalDateTime(TimeZone.currentSystemDefault())
